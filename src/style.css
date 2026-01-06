@@ -1,0 +1,141 @@
+:root {
+  --bg: #101316;
+  --card: #1a1f24;
+  --text: #e6e6e6;
+  --muted: #9aa0a6;
+  --primary: #4f83ff;
+  --danger: #ff5c5c;
+  --green: #32d25f;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #222;
+}
+.btn {
+  padding: 8px 12px;
+  border: none;
+  background: #2a2f36;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 6px;
+}
+.btn.primary {
+  background: var(--primary);
+}
+.btn.danger {
+  background: var(--danger);
+}
+.btn.icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+.tickets {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.ticket {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--card);
+  border-radius: 8px;
+  border: 1px solid #242a31;
+}
+.ticket .title {
+  font-weight: 600;
+}
+.ticket .meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+.ticket .actions {
+  display: flex;
+  gap: 8px;
+}
+.ticket .description {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #39424b;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.checkbox.done {
+  border-color: var(--green);
+  background: rgba(50, 210, 95, 0.2);
+}
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+.hidden {
+  display: none;
+}
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, 92vw);
+  background: var(--card);
+  border: 1px solid #242a31;
+  border-radius: 10px;
+  padding: 16px;
+}
+.modal h2 {
+  margin: 0 0 12px;
+}
+.modal form {
+  display: grid;
+  gap: 12px;
+}
+.modal label {
+  display: grid;
+  gap: 6px;
+}
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.loader {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #39424b;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.centered {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}

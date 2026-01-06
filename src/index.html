@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HelpDesk</title>
+</head>
+<body>
+  <header class="header">
+    <h1>HelpDesk</h1>
+    <button id="add-ticket-btn" class="btn primary">Добавить тикет</button>
+  </header>
+
+  <main>
+    <section id="tickets" class="tickets"></section>
+  </main>
+
+  <div id="modal-overlay" class="modal-overlay hidden"></div>
+
+  <div id="modal-form" class="modal hidden">
+    <h2 id="modal-title">Новый тикет</h2>
+    <form id="ticket-form">
+      <label>
+        Краткое описание
+        <input type="text" id="ticket-name" name="name" required />
+      </label>
+      <label>
+        Полное описание
+        <textarea id="ticket-description" name="description" rows="5" required></textarea>
+      </label>
+      <div class="modal-actions">
+        <button type="submit" class="btn primary">Сохранить</button>
+        <button type="button" id="modal-cancel" class="btn">Отмена</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="modal-confirm" class="modal hidden">
+    <h2>Удалить тикет?</h2>
+    <p>Это действие нельзя отменить.</p>
+    <div class="modal-actions">
+      <button id="confirm-delete" class="btn danger">Удалить</button>
+      <button id="confirm-cancel" class="btn">Отмена</button>
+    </div>
+  </div>
+</body>
+</html>
